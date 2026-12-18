@@ -7,7 +7,7 @@ metadata:
   name: j2c-app
   namespace: j2c-app1-anna
 spec:
-  replicas: 3
+  replicas: 5
   selector:
     matchLabels:
       app: j2c-app
@@ -21,5 +21,8 @@ spec:
       containers:
       - image: docker.io/saibabu/my-demo-app:v2.0.0
         name: my-demo-app
-        resources: {}
+        resources:
+          requests:
+            cpu: 10m
+            memory: 50Mi
 status: {}
